@@ -217,10 +217,11 @@ function setupSplash() {
     splash.addEventListener('transitionend', () => splash.remove(), { once: true });
     if (typeof window.startMusicIfAutoplay === 'function') window.startMusicIfAutoplay();
   }
-  const autoTimer = setTimeout(dismiss, 4200);
+  
+  // Wait indefinitely for a click so the browser allows music to autoplay!
   const btn = document.getElementById('splashEnter');
-  if (btn) btn.addEventListener('click', (e) => { e.stopPropagation(); clearTimeout(autoTimer); dismiss(); });
-  splash.addEventListener('click', () => { clearTimeout(autoTimer); dismiss(); });
+  if (btn) btn.addEventListener('click', (e) => { e.stopPropagation(); dismiss(); });
+  splash.addEventListener('click', () => { dismiss(); });
 }
 
 // ============================================================
