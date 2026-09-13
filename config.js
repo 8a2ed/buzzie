@@ -17,8 +17,10 @@ const CONFIG = {
     title: 'songs you love 🎵',
     autoplay: true, // Will attempt to play when she clicks "enter the garden"
     playlist: [
-      { title: 'Perfect', artist: 'Ed Sheeran', src: 'music/perfect.mp3' },
-      { title: 'Just The Way You Are', artist: 'Bruno Mars', src: 'music/just.mp3' },
+      { title: 'Lovesong', artist: 'Adele', src: 'music/Lovesong.mp3' },
+      { title: 'Just The Two Of Us', artist: 'Bill Withers', src: 'music/JustTheTwoOfUs.mp3' },
+      { title: 'Drag Path', artist: 'Twenty One Pilots', src: 'music/DragPath.mp3' },
+      { title: 'Take a Look At My Girlfriend', artist: 'Gym Class Heroes', src: 'music/TakeaLook.mp3' },
       // Add more songs here! Just drop the mp3s in the 'music' folder.
     ]
   },
