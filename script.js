@@ -1,4 +1,4 @@
-﻿// ============================================================
+// ============================================================
 // FLOWER GARDEN
 // ============================================================
 const flowerColors = [
@@ -215,6 +215,7 @@ function setupSplash() {
   function dismiss() {
     splash.classList.add('leaving');
     splash.addEventListener('transitionend', () => splash.remove(), { once: true });
+    if (typeof window.startMusicIfAutoplay === 'function') window.startMusicIfAutoplay();
   }
   const autoTimer = setTimeout(dismiss, 4200);
   const btn = document.getElementById('splashEnter');
@@ -362,9 +363,96 @@ function setupScrollCue() {
 }
 
 // ============================================================
+// MUSIC PLAYER
+// ============================================================
+let currentSongIndex = 0;
+let isPlaying = false;
+
+function setupMusicPlayer() {
+  const player = document.getElementById('musicPlayer');
+  if (!player) return;
+  
+  if (typeof CONFIG === 'undefined' || !CONFIG.music || !CONFIG.music.playlist || CONFIG.music.playlist.length === 0) {
+    player.classList.add('hidden');
+    return;
+  }
+
+  const audio = document.getElementById('bgAudio');
+  const playBtn = document.getElementById('mpPlay');
+  const prevBtn = document.getElementById('mpPrev');
+  const nextBtn = document.getElementById('mpNext');
+  const titleEl = document.getElementById('mpTitle');
+  const trackNameEl = document.getElementById('mpTrackName');
+  const artistNameEl = document.getElementById('mpArtistName');
+  const toggleBtn = document.getElementById('mpToggleBtn');
+  const playIcon = document.getElementById('mpPlayIcon');
+  const pauseIcon = document.getElementById('mpPauseIcon');
+
+  titleEl.textContent = CONFIG.music.title || 'songs you love 🎵';
+
+  function loadSong(index) {
+    const song = CONFIG.music.playlist[index];
+    audio.src = song.src;
+    trackNameEl.textContent = song.title;
+    artistNameEl.textContent = song.artist || '';
+  }
+
+  function playSong() {
+    isPlaying = true;
+    audio.play().catch(e => console.log('Autoplay blocked', e));
+    playIcon.style.display = 'none';
+    pauseIcon.style.display = 'block';
+  }
+
+  function pauseSong() {
+    isPlaying = false;
+    audio.pause();
+    playIcon.style.display = 'block';
+    pauseIcon.style.display = 'none';
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (isPlaying) pauseSong();
+    else playSong();
+  });
+
+  prevBtn.addEventListener('click', () => {
+    currentSongIndex = (currentSongIndex - 1 + CONFIG.music.playlist.length) % CONFIG.music.playlist.length;
+    loadSong(currentSongIndex);
+    if (isPlaying) playSong();
+  });
+
+  nextBtn.addEventListener('click', () => {
+    currentSongIndex = (currentSongIndex + 1) % CONFIG.music.playlist.length;
+    loadSong(currentSongIndex);
+    if (isPlaying) playSong();
+  });
+
+  audio.addEventListener('ended', () => {
+    nextBtn.click();
+  });
+
+  toggleBtn.addEventListener('click', () => {
+    player.classList.toggle('minimized');
+    toggleBtn.textContent = player.classList.contains('minimized') ? '+' : '—';
+  });
+
+  // Load first song immediately
+  loadSong(currentSongIndex);
+}
+
+window.startMusicIfAutoplay = function() {
+  if (typeof CONFIG !== 'undefined' && CONFIG.music && CONFIG.music.autoplay && CONFIG.music.playlist && CONFIG.music.playlist.length > 0) {
+    const playBtn = document.getElementById('mpPlay');
+    if (playBtn) playBtn.click();
+  }
+};
+
+// ============================================================
 // INIT
 // ============================================================
 document.addEventListener('DOMContentLoaded', () => {
+  setupMusicPlayer();
   setupSplash();
   buildDaysCounter();
   buildDailyReason();

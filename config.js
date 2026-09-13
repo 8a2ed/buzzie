@@ -1,4 +1,4 @@
-﻿// ╔══════════════════════════════════════════════════════════════╗
+// ╔══════════════════════════════════════════════════════════════╗
 // ║        ✏️  YOUR PERSONAL CONFIG — edit ONLY this file       ║
 // ║        Save it and refresh the page to see changes.         ║
 // ╚══════════════════════════════════════════════════════════════╝
@@ -6,11 +6,22 @@
 const CONFIG = {
 
   // ── HER NAME ─────────────────────────────────────────────────
-  name: 'Buzzie',
+  name: 'Aliaa',
 
   // ── DAYS COUNTER ─────────────────────────────────────────────
   startDate:      '2025-11-04',  // YYYY-MM-DD  ← the day you first talked
   startDateLabel: 'days of you making everything better',
+
+  // ── MUSIC PLAYER ─────────────────────────────────────────────
+  music: {
+    title: 'songs you love 🎵',
+    autoplay: true, // Will attempt to play when she clicks "enter the garden"
+    playlist: [
+      { title: 'Perfect', artist: 'Ed Sheeran', src: 'music/perfect.mp3' },
+      { title: 'Just The Way You Are', artist: 'Bruno Mars', src: 'music/just.mp3' },
+      // Add more songs here! Just drop the mp3s in the 'music' folder.
+    ]
+  },
 
   // ── ROTATING SUBTITLES ───────────────────────────────────────
   // Cycle every 3.5 s under the big name. Add / remove freely.
@@ -32,7 +43,7 @@ const CONFIG = {
     "today's reason: your laugh is my favourite sound 🎵",
     "today's reason: the way you say 'buzzie' 🐝",
     "today's reason: every 2am message you've ever sent 🌙",
-    "today's reason: you always know what to say 💌",
+    "today's reason: you always know what to say (kinda) 💌",
     "today's reason: the random things you share with me ✨",
     "today's reason: your energy is contagious 🌟",
     "today's reason: you make ordinary days feel special 🌸",
@@ -85,10 +96,10 @@ const CONFIG = {
   // emoji = icon in the timeline dot
   // label = description text shown below the date
   timeline: [
-    { date: '2025-11-04', emoji: '🌸', label: 'the day we first talked' },
-    { date: '2025-12-25', emoji: '🌷', label: 'first time I told you how I felt' },
-    { date: '2026-02-14', emoji: '🐝', label: "our first Valentine's" },
-    { date: '2026-09-13', emoji: '💜', label: 'the day I built this for you' },
+    { date: '2025-12-30', emoji: '🌸', label: 'the day we first talked' },
+    { date: '2025-12-04', emoji: '🌷', label: 'our group beginning' },
+    { date: '2026-01-01', emoji: '🐝', label: "our first dm msg" },
+    { date: '2026-07-15', emoji: '💜', label: 'the day I built this for you' },
   ],
 
 };

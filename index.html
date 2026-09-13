@@ -110,6 +110,33 @@
   </div>
 </section>
 
+<!-- ============ MUSIC PLAYER ============ -->
+<div class="music-player" id="musicPlayer" aria-label="Music Player">
+  <div class="mp-header">
+    <span class="mp-title" id="mpTitle">songs you love 🎵</span>
+    <button class="mp-toggle" id="mpToggleBtn" aria-label="Minimize player">—</button>
+  </div>
+  <div class="mp-body">
+    <div class="mp-track-info">
+      <span class="mp-track-name" id="mpTrackName">No song selected</span>
+      <span class="mp-artist-name" id="mpArtistName">Select a song in config</span>
+    </div>
+    <div class="mp-controls">
+      <button id="mpPrev" aria-label="Previous track">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+      </button>
+      <button id="mpPlay" aria-label="Play/Pause">
+        <svg id="mpPlayIcon" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="mpPauseIcon" viewBox="0 0 24 24" width="28" height="28" fill="currentColor" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      </button>
+      <button id="mpNext" aria-label="Next track">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+      </button>
+    </div>
+  </div>
+  <audio id="bgAudio" preload="auto"></audio>
+</div>
+
 <!-- ============ SPLASH SCREEN ============ -->
 <div class="splash" id="splash" aria-hidden="true">
   <div class="splash-content">
