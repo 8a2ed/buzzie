@@ -103,6 +103,8 @@ function buildSparkles() {
 // ============================================================
 // GALLERY — built from CONFIG.gallery
 // ============================================================
+let clotheslineObserver;
+
 function buildGallery() {
   const clothesline = document.querySelector('.clothesline');
   if (!clothesline) return;
@@ -118,6 +120,46 @@ function buildGallery() {
   });
   clothesline.innerHTML = '';
   clothesline.appendChild(frag);
+
+  if (clotheslineObserver) clotheslineObserver.disconnect();
+  clotheslineObserver = new ResizeObserver(() => {
+    requestAnimationFrame(drawClotheslines);
+  });
+  
+  clotheslineObserver.observe(clothesline);
+  clothesline.querySelectorAll('img').forEach(img => clotheslineObserver.observe(img));
+  
+  drawClotheslines();
+}
+
+function drawClotheslines() {
+  const container = document.querySelector('.clothesline');
+  if (!container) return;
+  
+  const polaroids = Array.from(container.querySelectorAll('.polaroid'));
+  if (!polaroids.length) return;
+  
+  const rows = new Set();
+  polaroids.forEach(p => rows.add(p.offsetTop));
+  
+  const existingLines = Array.from(container.querySelectorAll('.row-line'));
+  const rowTops = Array.from(rows);
+  
+  for (let i = 0; i < Math.max(rowTops.length, existingLines.length); i++) {
+    if (i < rowTops.length) {
+      let line;
+      if (i < existingLines.length) {
+        line = existingLines[i];
+      } else {
+        line = document.createElement('div');
+        line.className = 'row-line';
+        container.prepend(line);
+      }
+      line.style.top = (rowTops[i] - 18) + 'px';
+    } else {
+      existingLines[i].remove();
+    }
+  }
 }
 
 // ============================================================
